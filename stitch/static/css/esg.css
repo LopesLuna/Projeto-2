@@ -188,9 +188,8 @@
 }
 
 /* ---------- Página Entenda ESG (tópicos) ----------
-   Leitura mais calma: cada tópico é um "retalho" de tecido (fundo de linho com trama leve,
-   costura tracejada por dentro da borda e uma etiqueta de roupa com o número). Ao lado fica
-   um índice parado que marca o tópico atual. Texto alinhado à esquerda, linhas de ~68 letras. */
+   Leitura mais calma: cada tópico é um card no mesmo estilo dos outros cards do site, com uma
+   etiqueta com o número. Ao lado fica um índice parado que marca o tópico atual. Texto alinhado à esquerda, linhas de ~68 letras. */
 
 .ec-pagina {
     max-width: 1120px;
@@ -212,18 +211,19 @@
     align-items: start;
 }
 
-/* índice: uma linha de costura com um ponto por tópico; todas as linhas com a mesma altura */
+/* índice: lista simples; o tópico atual ganha fundo e número em verde */
 .ec-indice {
     position: sticky;
     top: 24px;
-    padding: 20px 16px 18px 20px;
+    padding: 20px 12px 14px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, .55);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5));
+    border: 1.5px solid rgba(255, 255, 255, .9);
     box-shadow: var(--st-sombra-card), var(--st-brilho-card);
 }
 .ec-indice-titulo {
     display: block;
-    margin: 0 0 12px;
+    margin: 0 0 10px 12px;
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: .14em;
@@ -232,40 +232,23 @@
 }
 .ec-indice ol {
     list-style: none;
-    margin: 0 0 0 5px;
+    margin: 0;
     padding: 0;
-    border-left: 1.5px dashed rgba(25, 64, 31, .25);
 }
-.ec-indice li { margin: 0; }
+.ec-indice li { margin: 0 0 2px; }
 .ec-indice a {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 40px;
-    padding: 0 10px 0 20px;
-    border-radius: 0 10px 10px 0;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 500;
     color: #4a5a4b;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color .2s, color .2s;
-}
-/* ponto sobre a linha */
-.ec-indice a::before {
-    content: "";
-    position: absolute;
-    left: -6px;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    background: #f6f4e8;
-    border: 1.5px solid #aebf9a;
-    transform: translateY(-50%);
-    transition: background-color .2s, border-color .2s, transform .2s;
 }
 .ec-indice a span {
     flex: none;
@@ -279,43 +262,23 @@
 }
 .ec-indice a span svg { width: 14px; height: 14px; }
 .ec-indice a:hover { background: rgba(25, 64, 31, .06); color: #19401f; }
-.ec-indice a:hover::before { border-color: #699e2f; }
-.ec-indice a.ativo { color: #19401f; font-weight: 600; background: rgba(105, 158, 47, .13); }
-.ec-indice a.ativo::before { background: #699e2f; border-color: #699e2f; transform: translateY(-50%) scale(1.2); }
-.ec-indice a.ativo span { color: #699e2f; }
+.ec-indice a.ativo { color: #19401f; font-weight: 600; background: rgba(105, 158, 47, .15); }
+.ec-indice a.ativo span { color: #4f8a1f; }
 .ec-indice a:focus-visible { outline: 2px solid #699e2f; outline-offset: 2px; }
 
-/* o retalho (e o panorama que abre a página) */
+/* card de cada tópico (e o panorama que abre a página), igual aos cards do resto do site */
 .ec-intro,
 .ec-topico,
 .ec-fontes {
     position: relative;
     margin-bottom: 28px;
     padding: 44px 56px 40px;
-    border-radius: 22px;
-    background:
-        url('../img/trama.svg') 0 0 / 18px 18px,
-        linear-gradient(180deg, #fbf9f0, #f3f0e0);
+    border-radius: 23px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5));
+    border: 1.5px solid rgba(255, 255, 255, .9);
     box-shadow: var(--st-sombra-card), var(--st-brilho-card);
     scroll-margin-top: 24px;
 }
-
-/* costura tracejada por dentro da borda; fica mais verde nos já lidos e no atual */
-.ec-intro::before,
-.ec-topico::before,
-.ec-fontes::before {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border: 1.5px dashed rgba(25, 64, 31, .2);
-    border-radius: 14px;
-    pointer-events: none;
-    transition: border-color .5s;
-}
-.ec-topico.visitado::before,
-.ec-fontes.visitado::before { border-color: rgba(105, 158, 47, .45); }
-.ec-topico.ativo::before,
-.ec-fontes.ativo::before { border-color: rgba(105, 158, 47, .9); }
 
 /* etiqueta de roupa com o número do tópico */
 .ec-intro .ec-tag,
@@ -323,7 +286,7 @@
 .ec-fontes .ec-tag {
     display: inline-block;
     margin-bottom: 14px;
-    padding: 6px 13px 5px;
+    padding: 8px 15px 7px;
     border-radius: 5px;
     font-size: 11.5px;
     font-weight: 700;
@@ -331,8 +294,6 @@
     text-transform: uppercase;
     color: var(--st-creme);
     background: #19401f;
-    outline: 1px dashed rgba(235, 235, 215, .5);
-    outline-offset: -4px;
     box-shadow: 0 3px 8px rgba(25, 64, 31, .18);
 }
 
@@ -383,7 +344,7 @@
     text-decoration-color: currentColor;
 }
 
-/* lista de fontes no fim da página: o mesmo retalho, letra menor */
+/* lista de fontes no fim da página: o mesmo card, letra menor */
 .ec-fontes { margin-bottom: 56px; }
 .ec-fontes h2 {
     font-size: clamp(22px, 2.4vw, 28px);
@@ -423,9 +384,9 @@
 @media (max-width: 1000px) {
     .ec-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .ec-indice { position: static; padding: 14px; }
-    .ec-indice ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; border-left: 0; }
+    .ec-indice ol { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ec-indice li { margin: 0; }
     .ec-indice a { height: auto; padding: 7px 13px; border-radius: 999px; font-size: 13.5px; background: rgba(25, 64, 31, .05); }
-    .ec-indice a::before { display: none; }
     .ec-indice a.ativo { background: rgba(105, 158, 47, .18); }
     .ec-intro, .ec-topico, .ec-fontes { padding: 36px 34px 32px; }
     .ec-intro p, .ec-topico p { font-size: 17px; }
@@ -435,7 +396,6 @@
 @media (max-width: 600px) {
     .ec-pagina-topo { padding: 22px 0 18px; }
     .ec-intro, .ec-topico, .ec-fontes { padding: 30px 22px 26px; border-radius: 18px; margin-bottom: 20px; }
-    .ec-intro::before, .ec-topico::before, .ec-fontes::before { inset: 7px; border-radius: 12px; }
     .ec-intro p, .ec-topico p { font-size: 16px; line-height: 1.75; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
     .ec-topico h2 + p, .ec-intro p { font-size: 16.5px; }
     .ec-indice a span { display: none; }
