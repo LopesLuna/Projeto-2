@@ -78,7 +78,7 @@ def quem_somos(request):
 def simuladores(request):
     return render(request, 'stitch/simuladores.html')
 
-@login_obrigatorio('Nossa ferramenta de diagnóstico é gratuita: com ela você descobre onde sua empresa já vai bem em ESG e onde pode evoluir, e recebe um relatório que fica salvo na sua conta. Para usá-la, é preciso ter uma conta. Gostaria de criar a sua?')
+@login_obrigatorio('Faça login ou crie uma conta para acessar o diagnóstico. Nossa ferramenta é gratuita: com ela você descobre onde sua empresa já vai bem em ESG e onde pode evoluir, e recebe um relatório que fica salvo na sua conta. Gostaria de criar a sua?')
 def questionario(request):
     return render(request, "stitch/diagnostico.html")
 
