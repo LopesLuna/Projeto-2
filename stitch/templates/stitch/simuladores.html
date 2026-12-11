@@ -37,7 +37,7 @@
 <div id="trama-game-container">
   <div class="app">
     <header class="topbar">
-      <div class="brand" id="brandLogo" title="Clique para recarregar a página">
+      <div class="brand">
         <div class="brand-mark">E</div>
         <div>
           <p class="eyebrow">SIMULADOR DE GESTÃO ESG</p>
@@ -96,14 +96,10 @@
 
     <section id="gameArea" class="game-area">
       <div class="progress">
-        <div class="progress-left">
-          <button id="undoButton" class="undo-btn" type="button" title="Voltar a decisão anterior" disabled>↩ Voltar</button>
-          <span id="pillarTag" class="tag">Social</span>
-        </div>
+        <span id="pillarTag" class="tag">Social</span>
         <span id="progressText">Decisão 1 de 5</span>
       </div>
       <div class="card-stage">
-        <span class="stage-arrow left">←</span>
         <article id="decisionCard" class="decision-card" tabindex="0" aria-label="Arraste para escolher">
           <div class="card-top">
             <span id="caseNumber">CASO 01</span>
@@ -131,19 +127,16 @@
             </div>
           </div>
 
-          <!-- Botões de escolha inseridos dentro da própria carta -->
-          <div class="choices">
-            <button id="leftButton" class="choice left" type="button">← <span></span></button>
-            <button id="rightButton" class="choice right" type="button"><span></span> →</button>
-          </div>
-
           <div class="card-foot">
             <span>↔ Arraste a carta para um dos lados para decidir</span>
           </div>
         </article>
-        <span class="stage-arrow right">→</span>
       </div>
       <p class="hint">Cada escolha impacta os indicadores. Considere as consequências antes de assinar.</p>
+      <div class="choices">
+        <button id="leftButton" class="choice left" type="button">← <span></span></button>
+        <button id="rightButton" class="choice right" type="button"><span></span> →</button>
+      </div>
     </section>
 
     <section id="report" class="panel hidden">
@@ -196,6 +189,14 @@
       <div class="duo-body" id="quizContent">
         <div class="quiz">
           <div class="quiz-stage" id="quizQuestionStage">
+            <p class="quiz-intro" id="quizIntro" hidden>
+              Para começar: em Minas, mais da metade dos donos de pequenos negócios nunca ouviu falar de ESG
+              e só 24% dizem conhecer o conceito, mas quase 83% já economizam energia.
+              Vamos ver onde a sua empresa está.
+              <span class="quiz-intro__fonte">Fonte:
+                <a href="https://mg.agenciasebrae.com.br/dados/esg-nos-pequenos-negocios-9-em-cada-10-empreendimentos-reconhecem-a-importancia-de-praticas-sustentaveis" target="_blank" rel="noopener noreferrer">Sebrae Minas 2026</a>
+                (283 donos em MG, maio/2026, todos os setores).</span>
+            </p>
             <p class="quiz-progress" id="quizProgress"></p>
             <h3 class="quiz-question" id="quizQuestion"></h3>
             <div class="quiz-choices" id="quizChoices"></div>
@@ -209,18 +210,68 @@
           </div>
 
           <div class="quiz-stage" id="quizResultStage" hidden>
-            <p class="quiz-progress">Resultado</p>
-            <h3 class="quiz-question">Você acertou <span id="resultScore"></span></h3>
-            <p class="result-highlight"><span id="resultPercentage">0%</span> de acertos</p>
-            <p class="quiz-result-text" id="resultMessage"></p>
-            <button type="button" class="quiz-restart" id="quizRestart">Refazer o quiz</button>
+            <p class="quiz-progress">Seu perfil ESG</p>
+            <h3 class="quiz-question" id="resultProfile" tabindex="-1"></h3>
+            <p class="quiz-result-text" id="resultPhrase"></p>
+
+            <div class="quiz-bars" id="resultBars">
+              <div class="quiz-bar">
+                <span class="quiz-bar__label">Ambiental</span>
+                <progress class="quiz-bar__meter" id="barE" max="100" value="0" aria-label="Eixo ambiental"></progress>
+                <span class="quiz-bar__pct" id="pctE">0%</span>
+              </div>
+              <div class="quiz-bar">
+                <span class="quiz-bar__label">Social</span>
+                <progress class="quiz-bar__meter" id="barS" max="100" value="0" aria-label="Eixo social"></progress>
+                <span class="quiz-bar__pct" id="pctS">0%</span>
+              </div>
+              <div class="quiz-bar">
+                <span class="quiz-bar__label">Governança</span>
+                <progress class="quiz-bar__meter" id="barG" max="100" value="0" aria-label="Eixo de governança"></progress>
+                <span class="quiz-bar__pct" id="pctG">0%</span>
+              </div>
+            </div>
+
+            <p class="quiz-datum" id="resultDatum"></p>
+
+            <section class="quiz-box" aria-labelledby="quizRetornoTitulo">
+              <h4 class="quiz-box__titulo" id="quizRetornoTitulo">E o retorno financeiro?</h4>
+              <p>
+                O Grupo Globo e o Sebrae Rio capacitaram 26 fornecedores pequenos por mais de 400 horas para
+                atender exigências ESG, e a adoção de práticas ambientais nesse grupo cresceu 130%
+                (<a href="https://rj.agenciasebrae.com.br/cultura-empreendedora/projeto-do-sebrae-rio-e-grupo-globo-prepara-pequenos-negocios-para-atender-novas-exigencias-esg-do-mercado/" target="_blank" rel="noopener noreferrer">Sebrae Rio e Grupo Globo, 26/03/2026</a>).
+                No Brasil, 91% dos donos de pequenos negócios consideram importante ou muito importante que o
+                Sebrae promova linhas de crédito e incentivos sustentáveis
+                (<a href="https://agenciasebrae.com.br/inovacao-e-tecnologia/pequenos-negocios-brasileiros-abracam-as-praticas-de-sustentabilidade-socioambiental" target="_blank" rel="noopener noreferrer">Sebrae nacional 2025</a>,
+                6.266 donos, todo o país).
+              </p>
+              <p class="quiz-box__nota">O primeiro é o caso de um grupo de fornecedores; o segundo é uma opinião, não um resultado financeiro medido.</p>
+            </section>
+
+            <section class="quiz-box" aria-labelledby="quizSebraeTitulo">
+              <h4 class="quiz-box__titulo" id="quizSebraeTitulo">Quer se aprofundar?</h4>
+              <p>Este quiz é rápido e educativo. O Sebrae tem material mais completo:</p>
+              <ul class="quiz-links">
+                <li><a href="https://sebrae.com.br/empreendedores/conteudos/gerenciar/esg-na-pratica-empresa-sustentavel" target="_blank" rel="noopener noreferrer">ESG na prática, no portal do Sebrae</a></li>
+                <li><a href="https://agenciasebrae.com.br/inovacao-e-tecnologia/centro-sebrae-de-sustentabilidade-lanca-novos-cursos-gratuitos/" target="_blank" rel="noopener noreferrer">Cursos online gratuitos do Centro Sebrae de Sustentabilidade</a></li>
+                <li><a href="https://agenciasebrae.com.br/cultura-empreendedora/aprenda-a-lucrar-tornando-sua-empresa-sustentavel" target="_blank" rel="noopener noreferrer">Curso gratuito de 2 horas sobre lucratividade com energia</a></li>
+                <li><a href="https://esg.sebrae.com.br" target="_blank" rel="noopener noreferrer">Avaliação ESG do Sebrae (Selo ESG)</a></li>
+              </ul>
+              <p class="quiz-box__nota">A avaliação do Sebrae pode ter custo: no lançamento, em 2025, foi informada gratuidade no primeiro ano para as 10 mil primeiras empresas e depois mensalidade de R$ 69,90. Confira as condições atuais no site.</p>
+            </section>
+
+            <div class="quiz-actions">
+              <a class="quiz-next" id="quizProximosPassos" href="{% url 'diagnostico' %}">Ver próximos passos</a>
+              <button type="button" class="quiz-restart" id="quizRestart">Refazer o quiz</button>
+            </div>
+            <p class="quiz-source">Resultado educativo, baseado só nas suas respostas. Não é uma certificação.</p>
           </div>
         </div>
       </div>
     </article>
   </div>
 
-  <a href="{% url 'diagnostico' %}" class="duo-cta" id="simCta">Simule com seus dados reais!</a>
+  <a href="{% url 'diagnostico' %}" class="duo-cta" id="simCta">Diagnostique sua empresa</a>
 </section>
 
 <script src="{% static 'js/script.js' %}" defer></script>
