@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    STITCH — design system das páginas (home, quem somos, ESG, contato, modal)
    --------------------------------------------------------------------------
@@ -1389,3 +1390,69 @@ html, body { overscroll-behavior: none; }
         url('../img/trama.svg') 0 0 / 24px 24px repeat;
 }
 
+
+@media (min-width: 960px) and (max-width: 1100px) {
+    .st-navbar { grid-template-columns: auto 1fr auto; column-gap: 12px; }
+    .st-menu-btn { display: none; }
+    .st-nav-links {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        justify-self: center;
+        transform: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+    .st-nav-links a { height: 36px; padding: 0 12px; font-size: 14px; }
+}
+
+.st-logo-recorte { display: none; }
+
+@supports ((mask-image: url(x)) or (-webkit-mask-image: url(x))) {
+    .st-card-about { overflow: hidden; }
+    .st-logo-card { display: none; }
+
+    .st-logo-recorte {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        left: -6%;
+        top: 50%;
+        width: 56%;
+        aspect-ratio: 512 / 295;
+        transform: translateY(-50%);
+        pointer-events: none;
+        background: rgba(105, 158, 47, .125);
+        -webkit-mask: url('../img/logo-s-verde-escuro.png') center / contain no-repeat;
+        mask: url('../img/logo-s-verde-escuro.png') center / contain no-repeat;
+    }
+}
+
+@media (max-width: 700px) {
+    .st-logo-recorte { width: 110%; left: -22%; top: 24%; }
+}
+
+.st-card-about .st-card-links {
+    display: none;
+}
+
+@supports (overflow: clip) {
+    body.st-body { overflow-x: clip; }
+}
+
+@media (min-width: 701px) {
+    .st-card-about,
+    .st-card-join {
+        display: flex;
+        align-items: center;
+    }
+
+    .st-card-about .st-content,
+    .st-card-join .st-content {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
