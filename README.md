@@ -66,6 +66,15 @@ Ao final, a plataforma indica os pontos fortes do negócio e as oportunidades de
 - [Screencast do sistema #1](https://youtu.be/3Cm4KoyMyjQ)
 - [Screencast da aplicação em Django #2](https://youtu.be/5OAqTvpYoJA)
 - [GitHub Issues](https://github.com/LopesLuna/Projeto-2/issues)
+- [Infraestrutura e deploy](infraestrutura_render.md)
+
+**Quadro da Sprint 02:**
+
+![Quadro da Sprint 02](docs/sprint02.png)
+
+**Issues:**
+
+![Issues no GitHub](docs/issues.png)
 
 ---
 
@@ -83,36 +92,95 @@ Ao final, a plataforma indica os pontos fortes do negócio e as oportunidades de
 - [Quadro do Jira](https://fdsmari.atlassian.net/jira/software/projects/FRAG/boards/2?filter=&groupBy=none)
 - [Screencast #3](https://youtu.be/ToFv0Hx3jq8) | [Screencast #4](https://youtu.be/422gJdXnZ8Y)
 
+**Backlog:**
+
+![Backlog das histórias](docs/historias.png)
+
+**Quadro da Sprint 03:**
+
+![Quadro da Sprint 03](docs/sprint03.png)
+
+**Issues:**
+
+![Issues no GitHub](docs/issues03.png)
+
 ---
 
 ### Entrega 04
 
 **Status da infraestrutura:**
-- Testes de sistema (E2E) com Selenium.
-- Integração e deploy contínuos.
+- Testes de sistema (E2E) com Selenium ([`stitch/tests_e2e.py`](stitch/tests_e2e.py)).
+- Integração e deploy contínuos ([`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)): a cada push na `main`, a pipeline roda os testes e, se passarem, faz o deploy no Render.
+
+**Histórias implementadas:**
+
+| História | Como | Quero | Para |
+|---|---|---|---|
+| **H03** — Histórico de relatórios e comparação temporal | dono de empresa que já aplica práticas ESG | comparar os dados antigos da minha empresa com os recentes | saber onde melhorar e guardar meu histórico |
+| **H06** — Relatório ESG para apresentação ao banco | dono de empresa | baixar o relatório do diagnóstico em PDF | apresentar a situação ESG da empresa |
+| **H08** — Criar conta para usar o diagnóstico com dados reais | dono de empresa | criar uma conta | usar o diagnóstico com os dados da minha empresa e guardar os relatórios |
 
 **Acompanhamento:**
 - [Quadro do Jira](https://fdsmari.atlassian.net/jira/software/projects/FRAG/boards/2?filter=&groupBy=none)
 - [Screencast #5](https://youtu.be/Oorc_vXUeJ4?si=SLVnoFFFr9VPlo6g)
+- [Screencast dos testes E2E com Selenium](COLE-O-LINK-AQUI)
+- [Screencast da pipeline de CI/CD](COLE-O-LINK-AQUI)
+- [Screencast da explicação do código](COLE-O-LINK-AQUI)
+- [Como contribuir](CONTRIBUTING.md)
+
+**Quadro da Sprint 04:**
+
+![Quadro da Sprint 04](docs/sprint04.png)
+
+---
+
+## Como rodar o projeto
+
+Pré-requisito: Python 3 instalado.
+
+```bash
+git clone https://github.com/LopesLuna/Projeto-2.git
+cd Projeto-2
+python -m venv venv
+source venv/bin/activate        # no Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Depois, abra http://127.0.0.1:8000 no navegador.
+
+**Testes:**
+
+```bash
+python manage.py test stitch.tests        # testes de unidade e de páginas
+python manage.py test stitch.tests_e2e    # testes de sistema (precisa do Google Chrome)
+```
 
 ---
 
 ## Equipe
 
 ### Ciência da Computação
-- Cauê Juvino — `ceja@cesar.school`
-- João Bezerra — `jbbn@cesar.school`
-- Jose Ernesto — `jetd@cesar.school`
-- Luiz Carlos — `lcmpc@cesar.school`
-- Mariana Luna — `maall@cesar.school`
-- Matheus Costa — `mplc@cesar.school`
-- Pedro Correia — `pca2@cesar.school`
-- Rodrigo Fernandes — `rfvb@cesar.school`
+
+| Nome | E-mail |
+|---|---|
+| Cauê Juvino | `ceja@cesar.school` |
+| João Bezerra | `jbbn@cesar.school` |
+| Jose Ernesto | `jetd@cesar.school` |
+| Luiz Carlos | `lcmpc@cesar.school` |
+| Mariana Luna | `maall@cesar.school` |
+| Matheus Costa | `mplc@cesar.school` |
+| Pedro Correia | `pca2@cesar.school` |
+| Rodrigo Fernandes | `rfvb@cesar.school` |
 
 ### Design
-- Henri Kleiner — `hkk@cesar.school`
-- Lis Bettini — `lpbm@cesar.school`
-- Olívia Nóbrega — `onb@cesar.school`
-- Elis Melo — `easmm@cesar.school`
-- Guilherme Quintas — `gqs@cesar.school`
-- Matheus Enrico — `mevsr@cesar.school`
+
+| Nome | E-mail |
+|---|---|
+| Henri Kleiner | `hkk@cesar.school` |
+| Lis Bettini | `lpbm@cesar.school` |
+| Olívia Nóbrega | `onb@cesar.school` |
+| Elis Melo | `easmm@cesar.school` |
+| Guilherme Quintas | `gqs@cesar.school` |
+| Matheus Enrico | `mevsr@cesar.school` |
