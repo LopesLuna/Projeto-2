@@ -2,78 +2,57 @@
    Carrossel de tópicos ESG (home) e páginas de tópicos (Entenda ESG)
    ========================================================================== */
 
-/* ---------- Carrossel 3D (home) ---------- */
+/* ---------- Carrossel de tópicos (home) ----------
+   Cards lado a lado, no mesmo estilo dos dois cards de cima (.st-card), 3 por vez.
+   A faixa rola de verdade (overflow-x): arrasta com dois dedos no touchpad, com o
+   dedo no celular, com o mouse segurando o clique, pelas setas ou pelas bolinhas.
+   É infinita: o esg-carrossel.js põe cópias dos 6 cards antes e depois e, quando a
+   faixa chega numa cópia, pula sem animação para o card igual do meio. */
 .ec-section {
-    --card-w: 440px;
-    --card-h: 600px;
-    --radius: 32px;
-    --perspective: 2000px;
-    --ease: cubic-bezier(.22, .8, .24, 1);
-    --olive-900: #19401f;
-    --olive-500: #699e2f;
-    --olive-200: #cfe0b5;
-    --glow: rgba(105, 158, 47, .55);
-
+    --gap: calc(26 * var(--u));
+    --por-vez: 3;
     position: relative;
-    padding: 72px 16px 56px;
-    box-sizing: border-box;
-    /* os cards de trás passam da largura da tela: corta só na horizontal
-       (sem criar barra de rolagem lateral) e deixa o brilho vazar em cima/embaixo */
-    overflow-x: clip;
-    overflow-y: visible;
+    padding: calc(56 * var(--u)) 0 calc(48 * var(--u));
 }
 
 .ec-carousel {
     position: relative;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
+    padding: 0 calc(58 * var(--u));   /* mesmo recuo dos cards de cima */
 }
 
-.ec-stage {
-    position: relative;
-    height: calc(var(--card-h) + 60px);
-    perspective: var(--perspective);
-    touch-action: pan-y;
-    user-select: none;
+.ec-trilho {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;    /* o arraste lateral não vira "voltar página" */
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 24px 2px 40px;            /* espaço para a sombra dos cards (a faixa rola e cortaria a sombra) */
+    margin: -24px -2px -40px;
     cursor: grab;
 }
-
-.ec-stage.dragging { cursor: grabbing; }
+.ec-trilho::-webkit-scrollbar { display: none; }
+.ec-trilho.arrastando { cursor: grabbing; scroll-snap-type: none; }
+.ec-trilho:focus-visible { outline: 2px solid #699e2f; outline-offset: 4px; border-radius: 12px; }
 
 .ec-card {
-    position: absolute;
-    top: 20px;
-    left: 50%;
+    position: relative;
+    flex: 0 0 calc((100% - (var(--por-vez) - 1) * var(--gap)) / var(--por-vez));
+    height: calc(360 * var(--u));
+    scroll-snap-align: start;
     display: block;
-    width: var(--card-w);
-    height: var(--card-h);
-    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, .35);
-    box-shadow: 0 25px 60px rgba(25, 64, 31, .25);
-    background: var(--olive-900);
+    border-radius: calc(23 * var(--u));
+    border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, .88);
+    /* mesmas sombras dos cards "O que é Stitch?" e "Juntos por um futuro mais sustentável" */
+    box-shadow: var(--st-sombra-card);
+    background: #19401f;
     color: #fff;
     text-decoration: none;
-    transition: transform .8s var(--ease), opacity .8s var(--ease), box-shadow .8s var(--ease);
-    will-change: transform, opacity;
-    cursor: pointer;
-    transform-style: preserve-3d;
+    transition: transform .25s;
 }
-
-.ec-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(8, 24, 10, .95) 0%, rgba(8, 24, 10, .6) 45%, transparent 80%);
-    z-index: 2;
-    pointer-events: none;
-}
-
-.ec-card.active {
-    /* sem o brilho verde em volta: só a borda clara e a sombra */
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 32px 70px rgba(25, 64, 31, .35);
-}
+.ec-card:hover { transform: translateY(-3px); }
+.ec-card:focus-visible { outline: 2px solid #699e2f; outline-offset: 3px; }
 
 .ec-card img {
     position: absolute;
@@ -82,189 +61,342 @@
     height: 100%;
     object-fit: cover;
     pointer-events: none;
-    z-index: 1;
+    -webkit-user-drag: none;
+}
+
+/* brilho suave por dentro da borda, igual ao dos outros cards */
+.ec-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--st-brilho-card);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* escurece o pé da foto para o texto */
+.ec-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 24, 10, .9) 0%, rgba(8, 24, 10, .45) 45%, transparent 75%);
+    pointer-events: none;
 }
 
 .ec-glass {
     position: absolute;
-    left: 24px;
-    right: 24px;
-    bottom: 24px;
-    padding: 24px;
-    border-radius: calc(var(--radius) - 8px);
-    background: rgba(16, 42, 22, .92);
-    border: 1px solid rgba(255, 255, 255, .15);
+    left: calc(22 * var(--u));
+    right: calc(22 * var(--u));
+    bottom: calc(22 * var(--u));
+    z-index: 2;
     color: #fff;
-    z-index: 5;
-    transform: translateZ(50px);
-    backface-visibility: hidden;
 }
 
 .ec-tag {
     display: block;
     margin-bottom: 4px;
-    font-size: .75rem;
+    font-size: .72rem;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--olive-200);
+    color: #cfe0b5;
 }
 
 .ec-glass h3 {
-    font-size: 1.5rem;
-    line-height: 1.25;
-    margin: 4px 0 8px;
+    font-size: calc(21 * var(--u));
+    line-height: 1.2;
+    margin: 4px 0 6px;
     font-weight: 700;
 }
 
 .ec-glass p {
-    font-size: .95rem;
-    line-height: 1.5;
-    opacity: .95;
+    font-size: calc(14 * var(--u));
+    line-height: 1.45;
+    opacity: .92;
 }
 
 .ec-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 1000;
+    z-index: 5;
     display: grid;
     place-items: center;
-    width: 64px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     border-radius: 999px;
     padding: 0;
     cursor: pointer;
-    color: #fff;
-    background: rgba(25, 64, 31, .65);
-    border: 1px solid rgba(207, 224, 181, .7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 6px 18px rgba(25, 64, 31, .22);
-    transition: background .25s;
+    /* mesmo padrão dos botões verdes (base.css): sem brilho, só sobe no hover */
+    color: var(--st-btn-texto);
+    background: var(--st-btn-fundo);
+    border: 1.4px solid var(--st-btn-borda);
+    box-shadow: 0 4px 14px rgba(25, 64, 31, .25);
+    transition: transform .25s;
 }
-
 .ec-arrow svg {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
-.ec-arrow:hover { background: rgba(25, 64, 31, .9); }
-.ec-arrow.prev { left: 16px; }
-.ec-arrow.next { right: 16px; }
+.ec-arrow:hover { transform: translateY(calc(-50% - 2px)); }
+.ec-arrow:focus-visible { outline: 2px solid var(--st-creme); outline-offset: 3px; }
+.ec-arrow.prev { left: calc(58 * var(--u) - 23px); }
+.ec-arrow.next { right: calc(58 * var(--u) - 23px); }
 
 .ec-dots {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 36px;
+    margin-top: 26px;
 }
 
 .ec-dot {
+    /* iguais às bolinhas do banner do topo (.st-dots em base.css) */
     position: relative;
     width: 8px;
     height: 8px;
-    border-radius: 999px;
     border: 0;
+    border-radius: 999px;
     padding: 0;
     cursor: pointer;
-    /* iguais às bolinhas do banner (base.css): brancas, sem animação */
     background: rgba(255, 255, 255, .4);
     box-shadow: 0 0 4px rgba(0, 0, 0, .3);
     transition: background .3s;
 }
-
 .ec-dot::before { content: ""; position: absolute; inset: -6px; }
-
 .ec-dot:hover { background: rgba(255, 255, 255, .75); }
-
 .ec-dot.active { background: #fff; }
 
-@media (max-width: 768px) {
-    .ec-section { --card-w: 290px; --card-h: 440px; }
-    .ec-arrow { width: 44px; height: 44px; }
-    .ec-arrow.prev { left: 4px; }
-    .ec-arrow.next { right: 4px; }
-    .ec-glass { left: 16px; right: 16px; bottom: 16px; padding: 16px; transform: translateZ(30px); }
-    .ec-glass h3 { font-size: 1.2rem; }
-    .ec-glass p { font-size: .85rem; }
+@media (max-width: 1000px) {
+    .ec-section { --por-vez: 2; }
+}
+@media (max-width: 700px) {
+    /* celular: um card e a beirada do próximo, para mostrar que dá para arrastar */
+    .ec-section { --por-vez: 1.15; --gap: 14px; }
+    .ec-carousel { padding: 0 14px; }
+    .ec-card { height: 380px; border-radius: 22px; }
+    .ec-glass { left: 18px; right: 18px; bottom: 18px; }
+    .ec-glass h3 { font-size: 1.15rem; }
+    .ec-glass p { font-size: .88rem; }
+    .ec-arrow { display: none; }
 }
 
-/* ---------- Página Entenda ESG (tópicos) ---------- */
-.ec-pagina-topo {
-    padding: 56px 0 24px;
-}
+/* ---------- Página Entenda ESG (tópicos) ----------
+   Leitura mais calma: cada tópico é um card no mesmo estilo dos outros cards do site, com uma
+   etiqueta com o número. Ao lado fica um índice parado que marca o tópico atual. Texto alinhado à esquerda, linhas de ~68 letras. */
 
+.ec-pagina {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+.ec-pagina-topo { padding: 36px 0 26px; }
 .ec-pagina-topo h1 {
-    font-size: clamp(34px, 4vw, 56px);
+    font-size: clamp(34px, 4vw, 54px);
     font-weight: 700;
     color: #19401f;
-    margin-bottom: 16px;
+    margin: 0;
 }
 
-.ec-pagina-topo p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: #1e3322;
-    max-width: 72ch;
+/* índice ao lado + cards: tudo alinhado em duas colunas */
+.ec-layout {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
 }
 
-.ec-topico {
+/* índice: lista simples; o tópico atual ganha fundo e número em verde */
+.ec-indice {
+    position: sticky;
+    top: 24px;
+    padding: 20px 12px 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5));
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    box-shadow: var(--st-sombra-card), var(--st-brilho-card);
+}
+.ec-indice-titulo {
+    display: block;
+    margin: 0 0 10px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #699e2f;
+}
+.ec-indice ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.ec-indice li { margin: 0 0 2px; }
+.ec-indice a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a5a4b;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s, color .2s;
+}
+.ec-indice a span {
+    flex: none;
+    display: grid;
+    place-items: center start;
+    width: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9bb88a;
+    font-variant-numeric: tabular-nums;
+}
+.ec-indice a span svg { width: 14px; height: 14px; }
+.ec-indice a:hover { background: rgba(25, 64, 31, .06); color: #19401f; }
+.ec-indice a.ativo { color: #19401f; font-weight: 600; background: rgba(105, 158, 47, .15); }
+.ec-indice a.ativo span { color: #4f8a1f; }
+.ec-indice a:focus-visible { outline: 2px solid #699e2f; outline-offset: 2px; }
+
+/* card de cada tópico (e o panorama que abre a página), igual aos cards do resto do site */
+.ec-intro,
+.ec-topico,
+.ec-fontes {
     position: relative;
-    padding: 56px 0;
+    margin-bottom: 28px;
+    padding: 44px 56px 40px;
+    border-radius: 23px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5));
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    box-shadow: var(--st-sombra-card), var(--st-brilho-card);
+    scroll-margin-top: 24px;
 }
 
-/* linhas de cima e de baixo de cada tópico: mesmo brilho dos botões */
-.ec-topico::before,
-.ec-topico::after {
+/* etiqueta de roupa com o número do tópico */
+.ec-intro .ec-tag,
+.ec-topico .ec-tag,
+.ec-fontes .ec-tag {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 8px 15px 7px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--st-creme);
+    background: #19401f;
+    box-shadow: 0 3px 8px rgba(25, 64, 31, .18);
+}
+
+.ec-topico h2 {
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -.01em;
+    color: #19401f;
+    margin: 0 0 18px;
+}
+
+/* texto corrido: as linhas fecham nas duas pontas (justificado, com hifenização) */
+.ec-intro p,
+.ec-topico p {
+    font-size: 17.5px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #2a3a2c;
+    margin: 0 0 18px;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hanging-punctuation: first;
+}
+.ec-intro p:last-child,
+.ec-topico p:last-of-type { margin-bottom: 0; }
+/* o primeiro parágrafo de cada tópico abre um pouco maior */
+.ec-topico h2 + p { font-size: 18px; color: #1e3322; }
+.ec-intro p { font-size: 18px; color: #1e3322; }
+
+.ec-topico .st-btn-outline { margin-top: 24px; }
+
+/* fontes citadas no meio do texto */
+.ec-intro p a,
+.ec-topico p a {
+    color: #3d7a1f;
+    text-decoration: underline;
+    text-decoration-color: rgba(105, 158, 47, .5);
+    text-underline-offset: 3px;
+    hyphens: manual;           /* nome de fonte não é cortado no meio ("Bra-sil") */
+    -webkit-hyphens: manual;
+}
+.ec-intro p a:hover,
+.ec-topico p a:hover {
+    color: #19401f;
+    text-decoration-color: currentColor;
+}
+
+/* lista de fontes no fim da página: o mesmo card, letra menor */
+.ec-fontes { margin-bottom: 56px; }
+.ec-fontes h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 700;
+    color: #19401f;
+    margin: 0 0 16px;
+}
+.ec-fontes ul { list-style: none; padding: 0; margin: 0; }
+.ec-fontes li {
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    margin-bottom: 9px;
+    padding-left: 16px;
+}
+.ec-fontes li::before {
     content: "";
     position: absolute;
     left: 0;
-    right: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: rgba(185, 220, 140, .45);
-    box-shadow: 0 0 6px rgba(150, 200, 90, .25);
-    transition: background .6s, box-shadow .6s;
-    pointer-events: none;
+    top: .6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #9bc46a;
 }
-.ec-topico::before { top: 0; }
-.ec-topico::after { bottom: 0; }
-
-/* já visitado */
-.ec-topico.visitado::before,
-.ec-topico.visitado::after {
-    background: rgba(185, 220, 140, .78);
-    box-shadow: 0 0 16px rgba(150, 200, 90, .4), inset 0 0 12px rgba(150, 200, 90, .16);
+.ec-fontes a {
+    color: #2a3a2c;
+    text-decoration: underline;
+    text-decoration-color: rgba(105, 158, 47, .5);
+    text-underline-offset: 3px;
+    word-break: break-word;
 }
+.ec-fontes a:hover { color: #3d7a1f; }
 
-/* tópico em que a pessoa está agora */
-.ec-topico.ativo::before,
-.ec-topico.ativo::after {
-    background: #cfe8a6;
-    box-shadow: 0 0 16px rgba(150, 200, 90, .65), 0 0 36px rgba(150, 200, 90, .45);
-}
-
-.ec-topico .ec-tag { color: #699e2f; }
-
-.ec-topico h2 {
-    font-size: clamp(28px, 3.3vw, 44px);
-    font-weight: 700;
-    line-height: 1.15;
-    color: #19401f;
-    margin: 8px 0 16px;
+/* tela média: o índice vira uma faixa de atalhos em cima dos cards */
+@media (max-width: 1000px) {
+    .ec-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .ec-indice { position: static; padding: 14px; }
+    .ec-indice ol { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ec-indice li { margin: 0; }
+    .ec-indice a { height: auto; padding: 7px 13px; border-radius: 999px; font-size: 13.5px; background: rgba(25, 64, 31, .05); }
+    .ec-indice a.ativo { background: rgba(105, 158, 47, .18); }
+    .ec-intro, .ec-topico, .ec-fontes { padding: 36px 34px 32px; }
+    .ec-intro p, .ec-topico p { font-size: 17px; }
 }
 
-.ec-topico p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: #1e3322;
-    max-width: 72ch;
-    margin-bottom: 14px;
+/* celular: coluna estreita, alinhada à esquerda (justificar em linha curta abre buracos) */
+@media (max-width: 600px) {
+    .ec-pagina-topo { padding: 22px 0 18px; }
+    .ec-intro, .ec-topico, .ec-fontes { padding: 30px 22px 26px; border-radius: 18px; margin-bottom: 20px; }
+    .ec-intro p, .ec-topico p { font-size: 16px; line-height: 1.75; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+    .ec-topico h2 + p, .ec-intro p { font-size: 16.5px; }
+    .ec-indice a span { display: none; }
 }
-

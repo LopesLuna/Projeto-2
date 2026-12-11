@@ -72,6 +72,28 @@ class HomeTest(SimpleTestCase):
 
 
 @override_settings(STORAGES=STORAGE_TESTE)
+class BoasVindasNaHomeTest(TestCase):
+    def test_deslogado_ve_o_titulo_da_capa(self):
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertIn("Têxtil.<br>Sustentável.<br>Ao seu alcance.", html)
+        self.assertNotIn("Bem-vindo(a)", html)
+
+    def test_logado_ve_boas_vindas_com_o_primeiro_nome(self):
+        User.objects.create_user(username="ana@empresa.com", email="ana@empresa.com",
+                                 password="senhaforte1", first_name="Ana Clara Souza")
+        self.client.login(username="ana@empresa.com", password="senhaforte1")
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertIn("Bem-vindo(a)<br>de volta,<br>Ana!", html)
+        self.assertNotIn("Ao seu alcance.", html)
+
+    def test_card_juntos_tem_atalhos_para_o_entenda_esg(self):
+        html = self.client.get(reverse("home")).content.decode()
+        url = reverse("entenda_esg")
+        self.assertIn(f'href="{url}#beneficios"', html)
+        self.assertIn(f'href="{url}#futuro"', html)
+
+
+@override_settings(STORAGES=STORAGE_TESTE)
 class IdentidadeVisualTest(SimpleTestCase):
     def test_navbar_usa_o_monograma_creme(self):
         for nome in PAGINAS:
@@ -270,6 +292,14 @@ class QuemSomosTest(SimpleTestCase):
         self.assertGreaterEqual(html.count(f'href="{self.SITE}" target="_blank" rel="noopener"'), 2)
         self.assertIn("img/qr-google-site.svg", html)
 
+    def test_atalhos_levam_para_as_abas_do_site_do_projeto(self):
+        html = self.client.get(reverse("quem_somos")).content.decode()
+        base = "https://sites.google.com/cesar.school/projetos-2-g13"
+        for aba in ["sr1", "sr2", "declara%C3%A7%C3%A3o-de-ia"]:
+            with self.subTest(aba=aba):
+                self.assertIn(f'href="{base}/{aba}" target="_blank" rel="noopener"', html)
+        self.assertNotIn("<li>Equipe</li>", html)
+
     def test_nao_tem_mais_as_fotos_dos_membros(self):
         html = self.client.get(reverse("quem_somos")).content.decode()
         self.assertNotIn("st-member", html)
@@ -414,3 +444,89 @@ class EstaticosTest(SimpleTestCase):
         for caminho in LOGOS:
             with self.subTest(arquivo=caminho):
                 self.assertIsNotNone(finders.find(caminho), f"{caminho} não encontrado")
+
+# ------------------------------------------------------------------
+# Erros nos formulários, avisos e confirmações
+# ------------------------------------------------------------------
+@override_settings(STORAGES=STORAGE_TESTE)
+class ErrosEAvisosTest(TestCase):
+    def contato(self, **troca):
+        dados = {"tem_empresa": "nao", "nome": "Ana", "email": "ana@empresa.com", "telefone": "",
+                 "assunto": "Perguntas relacionadas a ESG", "assunto_outro": "", "mensagem": "Oi"}
+        dados.update(troca)
+        return dados
+
+    def test_contato_valido_salva_e_avisa_com_pop_up(self):
+        from .models import Contato
+        resp = self.client.post(reverse("contato"), self.contato(), follow=True)
+        self.assertEqual(Contato.objects.count(), 1)
+        self.assertContains(resp, "st-aviso--sucesso")
+        self.assertContains(resp, "Mensagem enviada!")
+
+    def test_contato_com_erro_marca_o_campo_e_guarda_o_que_foi_digitado(self):
+        from .models import Contato
+        resp = self.client.post(reverse("contato"), self.contato(email="sem-arroba", mensagem=""))
+        self.assertEqual(Contato.objects.count(), 0)
+        html = resp.content.decode()
+        self.assertIn('id="email-erro"', html)
+        self.assertIn('id="mensagem-erro"', html)
+        self.assertIn("Digite um e-mail válido", html)
+        self.assertIn('value="Ana"', html)                      # não perde o que digitou
+        self.assertIn("Confira os 2 campos destacados em vermelho.", html)
+
+    def test_contato_nome_grande_nao_quebra(self):
+        resp = self.client.post(reverse("contato"), self.contato(nome="A" * 300))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "no máximo 100 caracteres")
+
+    def test_contato_telefone_e_assunto_outros(self):
+        resp = self.client.post(reverse("contato"), self.contato(telefone="12", assunto="outros"))
+        self.assertContains(resp, 'id="telefone-erro"')
+        self.assertContains(resp, 'id="input_assunto_outro-erro"')
+
+    def test_cadastro_marca_so_o_campo_com_erro(self):
+        self.client.post(reverse("cadastrar"), {"nome": "Ana", "email": "ana@x.com", "senha": "senhaforte1",
+                                                "confirmar": "outra12345", "voltar": reverse("home")})
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertIn('id="cad-confirmar-erro"', html)
+        self.assertEqual(html.count('class="st-campo-erro"'), 1)
+
+    def test_login_errado_marca_email_e_senha(self):
+        self.client.post(reverse("entrar"), {"email": "x@x.com", "senha": "errada123", "voltar": reverse("home")})
+        html = self.client.get(reverse("home")).content.decode()
+        self.assertEqual(html.count('class="st-campo-erro"'), 2)
+
+    def test_excluir_conta_sem_confirmar_nao_apaga(self):
+        user = User.objects.create_user(username="a@a.com", email="a@a.com", password="senhaforte1")
+        self.client.force_login(user)
+        self.client.post(reverse("excluir_conta"))
+        self.assertTrue(User.objects.filter(pk=user.pk).exists())
+        html = self.client.get(reverse("minha_conta")).content.decode()
+        self.assertIn("Confirme a exclusão", html)
+        self.assertIn('data-confirmar-envia="confirmar"', html)   # o pop-up do site manda a confirmação
+
+    def test_minha_conta_nome_grande_nao_quebra(self):
+        user = User.objects.create_user(username="b@b.com", email="b@b.com", password="senhaforte1")
+        self.client.force_login(user)
+        resp = self.client.post(reverse("minha_conta"), {"nome": "B" * 300}, follow=True)
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "no máximo 150 caracteres")
+
+    def test_todas_as_paginas_carregam_o_script_de_avisos(self):
+        self.assertIsNotNone(finders.find("js/stitch-ui.js"))
+        for nome in PAGINAS:
+            with self.subTest(pagina=nome):
+                self.assertIn("js/stitch-ui.js", self.client.get(reverse(nome)).content.decode())
+
+    def test_botao_da_simulacao_leva_ao_diagnostico(self):
+        html = self.client.get(reverse("simuladores")).content.decode()
+        self.assertIn("Diagnostique sua empresa", html)
+        self.assertNotIn("Simule com seus dados reais", html)
+
+    def test_comentario_do_template_nao_aparece_na_pagina(self):
+        # {# ... #} de várias linhas não é comentário no Django: aparece como texto
+        user = User.objects.create_user(username="c@c.com", email="c@c.com", password="senhaforte1")
+        self.client.force_login(user)
+        for nome in PAGINAS + ["minha_conta", "diagnostico"]:
+            with self.subTest(pagina=nome):
+                self.assertNotIn("{#", self.client.get(reverse(nome)).content.decode())
