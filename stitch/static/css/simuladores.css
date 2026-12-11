@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Página Simuladores — cards Simule / Veja (vidro líquido verde)
 
@@ -554,7 +555,6 @@
 
 .quiz-result-text { line-height: 1.5; max-width: 52ch; }
 
-/* ---------- Quiz de perfil ESG ---------- */
 .quiz-intro {
   margin-bottom: 20px;
   padding: 14px 18px;
@@ -575,7 +575,6 @@
   text-underline-offset: 2px;
 }
 
-/* resposta escolhida (o quiz não tem certo/errado) */
 .quiz-choice.is-chosen { border-color: var(--sim-olive-mid); background: #eef3e6; }
 
 .quiz-choice.is-chosen::after {
@@ -589,7 +588,6 @@
   color: var(--sim-olive-mid);
 }
 
-/* barras E / S / G do resultado */
 .quiz-bars { display: grid; gap: 10px; max-width: 520px; margin: 18px 0; }
 
 .quiz-bar {
@@ -645,8 +643,6 @@
     padding: 8px 16px 48px;
   }
 
-  /* Os brilhos decorativos de 560/600px estouravam a largura da tela
-     (rolagem horizontal). No celular ficam menores e dentro da seção. */
   .simulacao::before,
   .simulacao::after {
     width: 320px;
@@ -738,3 +734,8 @@
   .duo-card #trama-game-container .indicator { min-width: 0; padding: 12px; }
   .duo-card #trama-game-container .indicator-head { flex-wrap: wrap; }
 }
+
+.quiz-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.quiz-source a:hover, .quiz-source a:focus-visible { text-decoration-thickness: 2px; }
+
+.quiz-cta-nota { margin-top: 10px; font-size: .85rem; opacity: .85; }

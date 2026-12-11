@@ -1,3 +1,4 @@
+
 {% extends 'stitch/base.html' %}
 {% load static %}
 
@@ -260,11 +261,16 @@
               <p class="quiz-box__nota">A avaliação do Sebrae pode ter custo: no lançamento, em 2025, foi informada gratuidade no primeiro ano para as 10 mil primeiras empresas e depois mensalidade de R$ 69,90. Confira as condições atuais no site.</p>
             </section>
 
+            <section class="quiz-box" aria-labelledby="quizFontesTitulo">
+              <h4 class="quiz-box__titulo" id="quizFontesTitulo">Fontes desta avaliação</h4>
+              <ul class="quiz-links" id="resultSources"></ul>
+            </section>
+
             <div class="quiz-actions">
-              <a class="quiz-next" id="quizProximosPassos" href="{% url 'diagnostico' %}">Ver próximos passos</a>
+              {% if user.is_authenticated %}<a class="quiz-next" id="quizProximosPassos" href="{% url 'diagnostico' %}">Fazer o diagnóstico completo</a>{% else %}<a class="quiz-next" id="quizProximosPassos" href="{% url 'entenda_esg' %}#comecar">Conhecer o diagnóstico completo</a>{% endif %}
               <button type="button" class="quiz-restart" id="quizRestart">Refazer o quiz</button>
             </div>
-            <p class="quiz-source">Resultado educativo, baseado só nas suas respostas. Não é uma certificação.</p>
+                        <p class="quiz-source">Resultado educativo, baseado só nas suas respostas. Não é uma certificação.</p>
           </div>
         </div>
       </div>

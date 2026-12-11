@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Página Simuladores — controle dos cards (Simule / Veja) + quiz
  
@@ -169,56 +170,66 @@
   // "simule com seus dados reais!" é um link comum para a página do diagnóstico
   // (ver o href no simuladores.html). Se o diagnóstico passar a exigir login,
   // é o Django (login_required) que redireciona; não precisa de JS aqui.
- 
-  /* ------------------------------------------------------------------
-     2. Quiz do card "Veja": perguntas do perfil ESG
 
-     Fonte dos pesos e dos dados: doc "Quiz do card Veja" do projeto.
-     ------------------------------------------------------------------ */
-  // ----------------------------------------------------------------
-  // Perguntas do quiz de perfil ESG.
-  // Fonte dos pesos e dos dados: doc "Quiz do card Veja".
-  // pontos: [E, S, G] que a resposta soma.
-  // vai: id da próxima pergunta. Se a opção não tiver "vai", usa "proxima".
-  // ----------------------------------------------------------------
+  const LINK_SEBRAE_MG =
+    'https://mg.agenciasebrae.com.br/dados/esg-nos-pequenos-negocios-9-em-cada-10-empreendimentos-reconhecem-a-importancia-de-praticas-sustentaveis';
+  const LINK_ABVTEX = 'https://www.abvtex.org.br/sobre-o-programa/';
+  const LINK_SEBRAE_NACIONAL =
+    'https://www.contabeis.com.br/noticias/66199/meis-intensificam-acoes-sustentaveis-e-reduzem-impactos-ambientais/';
+  const LINK_SEBRAE_RIO =
+    'https://rj.agenciasebrae.com.br/cultura-empreendedora/projeto-do-sebrae-rio-e-grupo-globo-prepara-pequenos-negocios-para-atender-novas-exigencias-esg-do-mercado/';
+  const LINK_SEBRAE_NACIONAL_2025 =
+    'https://agenciasebrae.com.br/inovacao-e-tecnologia/pequenos-negocios-brasileiros-abracam-as-praticas-de-sustentabilidade-socioambiental';
+  const LINK_ELLEN = 'https://www.ellenmacarthurfoundation.org/fashion-business-models/overview';
+  const LINK_ONU_MULHERES =
+    'https://www.onumulheres.org.br/wp-content/uploads/2022/09/2022-09-relatorio-mulheres-confeccao.pdf';
+  const LINK_GS1 =
+    'https://gs1.eu/news/just-released-the-industry-briefing-document-for-the-textile-and-apparel-industry-on-how-to-prepare-for-the-imminent-arrival-of-the-digital-product-passport/';
+
   const QUIZ_ESG = [
     {
       id: 'q1',
       proxima: 'q2',
-      pergunta: 'O que acontece com os retalhos de tecido que sobram?',
+      pergunta: 'O que você faz com os retalhos de tecido que sobram?',
       opcoes: [
-        { texto: 'Vão para o lixo comum', pontos: [0, 0, 0] },
-        { texto: 'Ficam guardados, sem destino definido', pontos: [0, 0, 0] },
+        { texto: 'Jogo no lixo comum', pontos: [0, 0, 0] },
+        { texto: 'Guardo, sem destino definido', pontos: [0, 0, 0] },
         { texto: 'Vendo ou doo (artesãos, reciclagem, upcycling)', pontos: [2, 1, 0] },
         { texto: 'Reaproveito na própria produção', pontos: [2, 0, 0] },
         { texto: 'Não sei', pontos: [0, 0, 0] },
       ],
       dado: 'Em MG, cerca de 70% dos pequenos negócios reciclam ou reaproveitam materiais; no Brasil, só 31% das micro e pequenas empresas usam material reciclável na produção.',
       fonte: 'Sebrae Minas 2026 (MG, todos os setores); Sebrae nacional 2024 (micro e pequenas, todos os setores)',
+      fontes: [
+        { texto: 'Sebrae Minas 2026 (MG, todos os setores)', link: LINK_SEBRAE_MG },
+        { texto: 'Sebrae nacional 2024 (micro e pequenas, todos os setores)', link: LINK_SEBRAE_NACIONAL },
+      ],
     },
     {
       id: 'q2',
       proxima: 'q3',
       pergunta: 'Como você decide quanto produzir de cada peça?',
       opcoes: [
-        { texto: 'Lotes grandes, vendo depois', pontos: [0, 0, 0] },
-        { texto: 'Lotes médios, repondo conforme vende', pontos: [1, 0, 0] },
-        { texto: 'Pré-venda ou lotes pequenos', pontos: [2, 0, 1] },
-        { texto: 'Só sob encomenda', pontos: [2, 0, 1] },
+        { texto: 'Produzo lotes grandes e vendo depois', pontos: [0, 0, 0] },
+        { texto: 'Produzo lotes médios e reponho conforme vende', pontos: [1, 0, 0] },
+        { texto: 'Faço pré-venda ou lotes pequenos', pontos: [2, 0, 1] },
+        { texto: 'Produzo só sob encomenda', pontos: [2, 0, 1] },
       ],
       dado: 'A produção de roupas dobrou entre 2000 e 2015, e as margens das maiores varejistas de vestuário do mundo caíram 40% em média entre 2016 e 2019, em parte por excesso de estoque, falta de estoque e devoluções.',
       fonte: 'Ellen MacArthur Foundation, Circular business models (2021): escopo mundial, grandes varejistas',
+      fontes: [{ texto: 'Ellen MacArthur Foundation, Circular business models (2021): escopo mundial, grandes varejistas', link: LINK_ELLEN }],
     },
     {
       id: 'q3',
       pergunta: 'Parte da costura é feita por oficinas terceirizadas?',
       opcoes: [
-        { texto: 'Não, a costura é toda interna', pontos: [0, 1, 0], vai: 'q4' },
-        { texto: 'Sim, parte da costura', pontos: [0, 0, 0], vai: 'q3b' },
-        { texto: 'Sim, quase toda a costura', pontos: [0, 0, 0], vai: 'q3b' },
+        { texto: 'Não, toda a costura é feita aqui dentro', pontos: [0, 1, 0], vai: 'q4' },
+        { texto: 'Sim, terceirizo parte da costura', pontos: [0, 0, 0], vai: 'q3b' },
+        { texto: 'Sim, terceirizo quase toda a costura', pontos: [0, 0, 0], vai: 'q3b' },
       ],
       dado: 'Desde 2010, o Programa Abvtex monitora fornecedores e subcontratados das grandes redes de varejo de moda: são 3.433 empresas aprovadas e 67.846 auditorias, e o selo dá acesso a negócios com as maiores redes.',
       fonte: 'Programa Abvtex, Sobre o programa: varejo de moda do Brasil',
+      fontes: [{ texto: 'Programa Abvtex, Sobre o programa: varejo de moda do Brasil', link: LINK_ABVTEX }],
     },
     {
       id: 'q3b',
@@ -226,12 +237,13 @@
       pergunta: 'Você tem cadastro das oficinas (quem são, onde ficam, condições)?',
       opcoes: [
         { texto: 'Não tenho cadastro', pontos: [0, 0, 0] },
-        { texto: 'Só os contatos no celular', pontos: [0, 0, 1] },
-        { texto: 'Cadastro com dados básicos (planilha)', pontos: [0, 1, 2] },
-        { texto: 'Cadastro e visita ou verificação das condições', pontos: [0, 2, 2] },
+        { texto: 'Tenho só os contatos no celular', pontos: [0, 0, 1] },
+        { texto: 'Tenho um cadastro com dados básicos (planilha)', pontos: [0, 1, 2] },
+        { texto: 'Tenho cadastro e visito ou verifico as condições', pontos: [0, 2, 2] },
       ],
       dado: '87% dos 1,3 milhão de profissionais de costura no Brasil são mulheres, maioria também no mercado informal do setor.',
       fonte: 'ONU Mulheres, Mulheres na Confecção (2022), citando a Abravest',
+      fontes: [{ texto: 'ONU Mulheres, Mulheres na Confecção (2022), citando a Abravest', link: LINK_ONU_MULHERES }],
     },
     {
       id: 'q4',
@@ -239,12 +251,13 @@
       pergunta: 'Se um cliente pedisse, você conseguiria comprovar de onde veio o tecido?',
       opcoes: [
         { texto: 'Não, compro sem nota detalhada', pontos: [0, 0, 0] },
-        { texto: 'Sei o fornecedor, mas sem registro', pontos: [0, 0, 1] },
+        { texto: 'Sei quem é o fornecedor, mas não registro', pontos: [0, 0, 1] },
         { texto: 'Tenho nota e fornecedor registrados', pontos: [0, 0, 2] },
         { texto: 'Tenho certificado ou rastreio (selo, QR code)', pontos: [1, 0, 2] },
       ],
       dado: 'A UE deve definir em 2027 as regras do Passaporte Digital de Produto e, a partir de 2030, ele será obrigatório para todos os têxteis e roupas vendidos na União Europeia.',
       fonte: 'GS1 in Europe (2023): vale para quem vende na UE; prazos podem mudar',
+      fontes: [{ texto: 'GS1 in Europe (2023): vale para quem vende na UE; prazos podem mudar', link: LINK_GS1 }],
     },
     {
       id: 'q5',
@@ -258,6 +271,10 @@
       ],
       dado: '70% das micro e pequenas empresas controlam o consumo de energia e 64% o de água; em MG, só 10% têm práticas planejadas com acompanhamento de custos e resultados, e 53% dos donos apontam queda de custos operacionais como vantagem.',
       fonte: 'Sebrae nacional 2024; Sebrae Minas 2026 (a matéria não detalha a base dos 53%)',
+      fontes: [
+        { texto: 'Sebrae nacional 2024', link: LINK_SEBRAE_NACIONAL },
+        { texto: 'Sebrae Minas 2026 (a matéria não detalha a base dos 53%)', link: LINK_SEBRAE_MG },
+      ],
     },
     {
       id: 'q6',
@@ -271,19 +288,9 @@
       ],
       dado: 'Em MG, 57% dos donos apontam melhora da imagem perante clientes e a comunidade, mas menos de 4% têm ações estruturadas e comunicam essas iniciativas.',
       fonte: 'Sebrae Minas 2026',
+      fontes: [{ texto: 'Sebrae Minas 2026', link: LINK_SEBRAE_MG }],
     },
   ];
- 
-  /* ------------------------------------------------------------------
-     3. Lógica do quiz de perfil ESG
-     - cada resposta soma pontos em E, S, G;
-     - a Q3 ramifica (terceiriza costura? -> Q3b), então o resultado usa a
-       PORCENTAGEM do máximo possível nas perguntas que a pessoa viu;
-     - o perfil é o eixo com maior porcentagem (regras em quizPerfil()).
-     ------------------------------------------------------------------ */
-  const LINK_SEBRAE_MG =
-    'https://mg.agenciasebrae.com.br/dados/esg-nos-pequenos-negocios-9-em-cada-10-empreendimentos-reconhecem-a-importancia-de-praticas-sustentaveis';
-  const LINK_ABVTEX = 'https://www.abvtex.org.br/sobre-o-programa/';
 
   const PERFIS = {
     poupador: {
@@ -323,7 +330,7 @@
     },
   };
 
-  const PERFIL_POR_EIXO = ['poupador', 'cuidador', 'organizador']; // E, S, G
+  const PERFIL_POR_EIXO = ['poupador', 'cuidador', 'organizador'];
 
   const q = {
     etapaPergunta: document.getElementById('quizQuestionStage'),
@@ -341,6 +348,7 @@
     perfil: document.getElementById('resultProfile'),
     frase: document.getElementById('resultPhrase'),
     dadoPerfil: document.getElementById('resultDatum'),
+    fontesLista: document.getElementById('resultSources'),
     barras: [
       { barra: document.getElementById('barE'), texto: document.getElementById('pctE') },
       { barra: document.getElementById('barS'), texto: document.getElementById('pctS') },
@@ -349,15 +357,14 @@
     refazer: document.getElementById('quizRestart'),
   };
 
-  let respostas = [];     // [{ id: 'q1', indice: 2 }, ...] na ordem em que foram dadas
-  let atual = null;       // pergunta que está na tela
-  let proximoId = null;   // para onde vai depois da resposta ('q2', 'q3b', 'resultado'...)
+  let respostas = [];
+  let atual = null;
+  let proximoId = null;
 
   function perguntaPorId(id) {
     return QUIZ_ESG.find(function (p) { return p.id === id; });
   }
 
-  // 6 perguntas fixas (Q1 a Q6); quem terceiriza costura responde mais uma (Q3b)
   function totalDePerguntas() {
     const terceiriza = respostas.some(function (r) {
       return r.id === 'q3' && perguntaPorId('q3').opcoes[r.indice].vai === 'q3b';
@@ -374,7 +381,7 @@
   }
 
   function quizMostrarPergunta() {
-    q.intro.hidden = respostas.length > 0; // o texto de abertura só aparece antes da Q1
+    q.intro.hidden = respostas.length > 0;
     q.progresso.textContent = 'Pergunta ' + (respostas.length + 1) + ' de ' + totalDePerguntas();
     q.pergunta.textContent = atual.pergunta;
     q.feedback.hidden = true;
@@ -400,13 +407,25 @@
       if (i === escolhida) botao.classList.add('is-chosen');
     });
 
-    // Sem certo ou errado: o quiz só mostra um dado do setor (tom encorajador, sem culpa)
     const somou = opcao.pontos.some(function (p) { return p > 0; });
     q.feedbackTitulo.textContent = somou
       ? 'Boa, isso já conta a seu favor.'
       : 'Tudo bem: dá para começar por aqui.';
     q.feedbackTexto.textContent = atual.dado;
-    q.fonte.textContent = 'Fonte: ' + atual.fonte;
+    q.fonte.textContent = 'Fonte: ';
+    (atual.fontes || [{ texto: atual.fonte }]).forEach(function (f, i) {
+      if (i > 0) q.fonte.appendChild(document.createTextNode('; '));
+      if (!f.link) {
+        q.fonte.appendChild(document.createTextNode(f.texto));
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = f.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = f.texto;
+      q.fonte.appendChild(a);
+    });
     q.proxima.textContent = proximoId === 'resultado' ? 'Ver resultado' : 'Próxima pergunta';
     q.feedback.hidden = false;
     q.proxima.focus({ preventScroll: true });
@@ -424,10 +443,6 @@
     if (primeira) primeira.focus({ preventScroll: true });
   }
 
-  // Soma os pontos e calcula, por eixo, a % do máximo possível nas perguntas vistas.
-  // O máximo de uma pergunta que ramifica (Q3) considera só as opções que levam
-  // ao mesmo destino da escolhida; assim "terceiriza" e "não terceiriza" têm o
-  // mesmo teto de pontos nas duas trilhas.
   function quizCalcular() {
     const pontos = [0, 0, 0];
     const maximo = [0, 0, 0];
@@ -454,10 +469,6 @@
     return { pct: pct, total: total };
   }
 
-  // Regras (doc "Quiz do card Veja"):
-  // 1) soma abaixo de 25% -> "Ponto de partida";
-  // 2) dois maiores eixos a menos de 10 pontos percentuais -> "Equilibrado";
-  // 3) senão, o perfil do eixo com maior %.
   function quizPerfil(calculo) {
     if (calculo.total < 25) return 'partida';
 
@@ -479,7 +490,6 @@
       item.texto.textContent = valor + '%';
     });
 
-    // dado do perfil + link da fonte (montados com DOM, sem innerHTML)
     q.dadoPerfil.textContent = perfil.dado + ' (';
     const link = document.createElement('a');
     link.href = perfil.link;
@@ -488,6 +498,28 @@
     link.textContent = perfil.fonte;
     q.dadoPerfil.appendChild(link);
     q.dadoPerfil.appendChild(document.createTextNode(').'));
+
+    const fontesVistas = {};
+    q.fontesLista.textContent = '';
+    function listarFonte(f) {
+      if (!f.link || fontesVistas[f.link]) return;
+      fontesVistas[f.link] = true;
+      const item = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = f.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = f.texto;
+      item.appendChild(a);
+      q.fontesLista.appendChild(item);
+    }
+    respostas.forEach(function (r) {
+      const pergunta = QUIZ_ESG.find(function (item) { return item.id === r.id; });
+      (pergunta.fontes || []).forEach(listarFonte);
+    });
+    listarFonte({ texto: perfil.fonte, link: perfil.link });
+    listarFonte({ texto: 'Sebrae Rio e Grupo Globo, 26/03/2026', link: LINK_SEBRAE_RIO });
+    listarFonte({ texto: 'Sebrae nacional 2025', link: LINK_SEBRAE_NACIONAL_2025 });
 
     q.etapaPergunta.hidden = true;
     q.etapaResultado.hidden = false;
