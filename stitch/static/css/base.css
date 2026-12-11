@@ -1411,7 +1411,7 @@ html, body { overscroll-behavior: none; }
 
 .st-logo-recorte { display: none; }
 
-@supports ((mask-image: url(x)) or (-webkit-mask-image: url(x))) {
+@supports ((mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))) {
     .st-card-about { overflow: hidden; }
     .st-logo-card { display: none; }
 
