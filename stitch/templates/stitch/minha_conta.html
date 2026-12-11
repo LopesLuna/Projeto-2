@@ -1,3 +1,4 @@
+
 {% extends 'stitch/base.html' %}
 {% load static %}
 
@@ -14,6 +15,10 @@
         <h1 class="st-title">Olá{% if user.first_name %}, {{ user.first_name }}{% endif %}!</h1>
         <p class="st-conta-email">{{ user.email }}</p>
     </header>
+
+    <div class="st-conta-grade">
+    {% include 'stitch/partials/contanav.html' %}
+    <div class="st-conta-principal">
 
     {% if relatorios|length >= 2 %}
     <!-- ===== Evolução: duas ondas por pilar ===== -->
@@ -82,13 +87,16 @@
 
     {% comment %} a confirmação é o pop-up do site (stitch-ui.js), que manda confirmar=on;
        sem JavaScript o servidor recusa e pede a confirmação {% endcomment %}
-    <form method="post" action="{% url 'excluir_conta' %}" class="st-conta-perigo"
+    <form method="post" action="{% url 'excluir_conta' %}" class="st-conta-perigo" id="configuracoes"
           data-confirmar-titulo="Excluir sua conta?"
           data-confirmar="Isso apaga a sua conta e todos os relatórios, para sempre. Não dá para desfazer."
           data-confirmar-botao="Excluir conta" data-confirmar-perigo data-confirmar-envia="confirmar">
         {% csrf_token %}
         <button class="st-btn st-btn--perigo" type="submit">Excluir conta</button>
     </form>
+
+    </div>
+    </div>
 
 </div>
 

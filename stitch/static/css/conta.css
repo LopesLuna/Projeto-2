@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Minha conta: evolução (ondas por pilar) e lista de relatórios
    (cores da logo: #19401f, #699e2f, #ebebd7)
@@ -210,4 +211,95 @@
     .st-cmp-filtros select { flex: 1; min-width: 0; }
     .st-rel-item { grid-template-columns: 1fr auto; gap: 8px 12px; }
     .st-rel-acoes { grid-column: 1 / -1; justify-content: flex-end; margin-top: -4px; }
+}
+
+.st-conta { max-width: 1100px; }
+
+.st-conta-grade {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.st-conta-principal { min-width: 0; max-width: 860px; }
+.st-conta-principal > .st-conta-bloco:first-child { margin-top: 0; }
+
+.st-conta-menu {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 0;
+    padding: 18px;
+    border-radius: 23px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5));
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    box-shadow: var(--st-sombra-card), var(--st-brilho-card);
+}
+
+.st-conta-menu-nome {
+    margin: 0 0 8px;
+    padding: 0 12px;
+    overflow: hidden;
+    color: #19401f;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.st-conta-menu a,
+.st-conta-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #19401f;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.st-conta-menu a:hover,
+.st-conta-menu button:hover { background: rgba(76, 87, 24, .1); }
+
+.st-conta-menu a:focus-visible,
+.st-conta-menu button:focus-visible { outline: 2px solid #699e2f; outline-offset: 2px; }
+
+.st-conta-menu-sec {
+    margin: 10px 0 0;
+    padding: 10px 12px 0;
+    border-top: 1px solid rgba(25, 64, 31, .12);
+    color: #6b7a6c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+    .st-conta-grade { grid-template-columns: 1fr; gap: 0; }
+    .st-conta-menu-sec { flex: 1 0 100%; margin-top: 4px; }
+
+    .st-conta-menu {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 0;
+        padding: 12px;
+    }
+
+    .st-conta-menu-nome { flex: 1 0 100%; margin-bottom: 2px; }
+    .st-conta-menu a,
+    .st-conta-menu button { width: auto; padding: 8px 14px; background: rgba(255, 255, 255, .6); }
+    .st-conta-menu form { margin: 0; }
+    .st-conta-principal > .st-conta-bloco:first-child { margin-top: 18px; }
 }

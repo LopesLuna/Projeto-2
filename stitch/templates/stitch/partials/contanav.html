@@ -1,0 +1,15 @@
+
+<nav class="st-conta-menu" aria-label="Área da conta">
+    <p class="st-conta-menu-nome">{{ user.first_name|default:user.email }}</p>
+    <a href="{% url 'minha_conta' %}#biblioteca">Relatórios</a>
+    {% if relatorios|length >= 2 %}<a href="{% url 'minha_conta' %}#comparacao">Evolução</a>{% endif %}
+    <a href="{% url 'minha_conta' %}#configuracoes">Configurações</a>
+    <p class="st-conta-menu-sec">Atalhos</p>
+    {% if request.resolver_match.url_name != 'diagnostico' %}<a href="{% url 'diagnostico' %}">Fazer diagnóstico</a>{% endif %}
+    <a href="{% url 'entenda_esg' %}">Entenda ESG</a>
+    <a href="{% url 'simuladores' %}">Simulações</a>
+    <form method="post" action="{% url 'sair' %}">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+</nav>
