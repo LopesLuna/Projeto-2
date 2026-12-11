@@ -1456,3 +1456,20 @@ html, body { overscroll-behavior: none; }
         padding-bottom: 0;
     }
 }
+
+.st-perfil { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.st-perfil-nome {
+    max-width: calc(130 * var(--u));
+    overflow: hidden;
+    color: rgba(255, 255, 255, .95);
+    font-size: calc(14.4 * var(--u));
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+@media (max-width: 1100px) {
+    .st-perfil-nome { display: none; }
+}
+.st-modal-sobre { margin: -10px 0 18px; font-size: 14px; }
+.st-modal .st-modal-sobre a { color: var(--st-olive); font-weight: 600; text-decoration: underline; }

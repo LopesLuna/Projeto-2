@@ -38,6 +38,20 @@
     </section>
     {% endif %}
 
+    {% if not relatorios %}
+    <section class="st-conta-bloco st-conta-intro" aria-labelledby="titulo-intro">
+        <h2 id="titulo-intro">Boas-vindas ao Stitch</h2>
+        <p>Esta é a sua área. É por aqui que você acompanha os diagnósticos ESG da sua empresa. O menu ao lado funciona assim:</p>
+        <dl class="st-conta-guia">
+            <div><dt>Relatórios</dt><dd>Cada diagnóstico concluído fica guardado aqui, com o PDF para baixar.</dd></div>
+            <div><dt>Evolução</dt><dd>Aparece quando você tiver dois relatórios, para comparar um ano com outro.</dd></div>
+            <div><dt>Configurações</dt><dd>Onde você pode excluir a conta e os seus dados.</dd></div>
+            <div><dt>Fazer diagnóstico</dt><dd>As perguntas sobre a sua empresa. O progresso fica salvo neste navegador, então dá para parar e continuar depois.</dd></div>
+            <div><dt>Entenda ESG e Simulações</dt><dd>Atalhos para o conteúdo sobre ESG e para o quiz rápido.</dd></div>
+        </dl>
+    </section>
+    {% endif %}
+
     <!-- ===== Relatórios ===== -->
     <section class="st-conta-bloco" id="biblioteca" aria-labelledby="titulo-biblioteca">
         <div class="st-conta-cab">

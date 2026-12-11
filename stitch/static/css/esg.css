@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Carrossel de tópicos ESG (home) e páginas de tópicos (Entenda ESG)
    ========================================================================== */
@@ -400,3 +401,6 @@
     .ec-topico h2 + p, .ec-intro p { font-size: 16.5px; }
     .ec-indice a span { display: none; }
 }
+
+.ec-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ec-topico .ec-acoes .st-btn-outline { margin-top: 0; }

@@ -1,3 +1,4 @@
+
 {% load static stitch_login %}
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -83,6 +84,8 @@
             {% else %}
             <p class="st-modal-sub">Entre ou crie sua conta para fazer o diagnóstico ESG da sua empresa.</p>
             {% endif %}
+
+            <p class="st-modal-sobre"><a href="{% url 'entenda_esg' %}#comecar">O que é o diagnóstico Stitch?</a></p>
 
             <div class="st-abas" role="tablist" aria-label="Entrar ou criar conta">
                 <button type="button" class="st-aba" role="tab" id="aba-entrar" aria-controls="painel-entrar" aria-selected="true" data-aba="entrar">Entrar</button>

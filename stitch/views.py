@@ -218,7 +218,7 @@ def cadastrar(request):
     proximo = request.session.pop('login_proximo', None)
     login(request, user)
     messages.success(request, f'Conta criada! Boas-vindas ao Stitch, {nome}.')
-    return redirect(_url_segura(request, proximo, 'diagnostico'))
+    return redirect(_url_segura(request, proximo, 'minha_conta'))
 
 
 def sair(request):

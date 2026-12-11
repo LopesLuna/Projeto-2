@@ -303,3 +303,16 @@
     .st-conta-menu form { margin: 0; }
     .st-conta-principal > .st-conta-bloco:first-child { margin-top: 18px; }
 }
+
+.st-conta-intro { margin-bottom: 22px; }
+.st-conta-intro h2 { margin: 0 0 8px; color: #19401f; font-size: 20px; }
+.st-conta-intro p { margin: 0 0 14px; color: #4a5a4b; line-height: 1.55; }
+.st-conta-guia { display: grid; grid-template-columns: max-content 1fr; margin: 0; }
+.st-conta-guia div { display: contents; }
+.st-conta-guia dt { padding: 6px 18px 6px 0; color: #19401f; font-weight: 700; text-align: right; }
+.st-conta-guia dd { margin: 0; padding: 6px 0 6px 18px; border-left: 1.5px solid rgba(25, 64, 31, .22); color: #4a5a4b; line-height: 1.5; }
+@media (max-width: 800px) {
+    .st-conta-guia { grid-template-columns: 1fr; }
+    .st-conta-guia dt { padding: 8px 0 0; text-align: left; }
+    .st-conta-guia dd { padding: 0; border-left: 0; }
+}

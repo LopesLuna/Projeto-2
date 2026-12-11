@@ -1,3 +1,4 @@
+
 """Testes automatizados do site Stitch (rodam na pipeline do GitHub Actions).
 
 Os testes com SimpleTestCase não usam banco: só conferem que as páginas
@@ -186,9 +187,9 @@ class CadastroTest(TestCase):
         dados.update(troca)
         return dados
 
-    def test_cria_conta_entra_e_vai_para_o_diagnostico(self):
+    def test_cria_conta_entra_e_vai_para_a_minha_conta(self):
         resp = self.client.post(reverse("cadastrar"), self.dados())
-        self.assertRedirects(resp, reverse("diagnostico"), fetch_redirect_response=False)
+        self.assertRedirects(resp, reverse("minha_conta"), fetch_redirect_response=False)
         user = User.objects.get(username="ana@empresa.com")
         self.assertEqual(user.first_name, "Ana")
         self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
