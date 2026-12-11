@@ -1,18 +1,17 @@
+
 {% extends 'stitch/base.html' %}
 {% load static %}
 
 {% block title %}Diagnóstico ESG | Stitch{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/questionario.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/conta.css' %}">
+<link rel="stylesheet" href="{% static 'css/questionario.css' %}?v=5">
 {% endblock %}
 
 {% block content %}
-<section class="qz" id="diagnostico"
-         data-salvar-url="{% url 'salvar_relatorio' %}"
-         data-csrf="{{ csrf_token }}"
-         data-logo="{% static 'img/logo-s-creme.png' %}">
-  <header class="qz-topo">
+<div class="st-conta st-conta--diagnostico">
+  <header class="qz-topo qz-topo--fora">
     <p class="qz-eyebrow">DIAGNÓSTICO ESG</p>
     <h1>Diagnóstico da sua empresa</h1>
     <p class="qz-intro">
@@ -21,6 +20,14 @@
       de melhoria.
     </p>
   </header>
+<div class="st-conta-grade">
+{% include 'stitch/partials/contanav.html' %}
+<div class="st-conta-principal">
+<section class="qz" id="diagnostico"
+         data-modo="longo"
+         data-salvar-url="{% url 'salvar_relatorio' %}"
+         data-csrf="{{ csrf_token }}"
+         data-logo="{% static 'img/logo-s-creme.png' %}">
 
   <div class="qz-cartao" id="quiz">
     <button type="button" class="qz-pular" id="skip">Ir direto ao resultado</button>
@@ -61,10 +68,14 @@
     <p class="qz-erro">Este diagnóstico precisa de JavaScript ativado para funcionar.</p>
   </noscript>
 </section>
+</div>
+</div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="{% static 'js/relatorio-pdf.js' %}"></script>
 <script src="{% static 'js/questionario.js' %}?v=3"></script>
+<script src="{% static 'js/questionario-longo.js' %}?v=1"></script>
 {% endblock %}

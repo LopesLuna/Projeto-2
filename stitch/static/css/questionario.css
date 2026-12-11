@@ -1,3 +1,4 @@
+
 .qz {
   width: min(100%, 860px);
   margin: 0 auto;
@@ -470,3 +471,231 @@
 .cmp-zona.st-zona-erro { border-color: var(--st-erro); background: var(--st-erro-fundo); }
 .qz-respostas.st-zona-erro .opt { border-color: var(--st-erro-borda); }
 .qz-msg { margin-top: 10px !important; }
+
+.qz[data-modo="longo"] #quiz > :not(.qz-longo) {
+  display: none;
+}
+
+.qz-longo-aviso {
+  margin: 0 0 18px;
+  color: #4a5a4b;
+  line-height: 1.6;
+}
+
+.qz-longo-rascunho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #d5ddc8;
+  border-radius: 12px;
+  background: #eef3e4;
+  color: #1e3322;
+}
+
+.qz-longo-contagem {
+  margin: 0 0 8px;
+  color: #4a5a4b;
+  font-size: .9rem;
+}
+
+.qz-longo-barra {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #e3e6d6;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.qz-longo-barra::-webkit-progress-bar {
+  background: #e3e6d6;
+}
+
+.qz-longo-barra::-webkit-progress-value {
+  border-radius: 999px;
+  background: #699e2f;
+}
+
+.qz-longo-barra::-moz-progress-bar {
+  border-radius: 999px;
+  background: #699e2f;
+}
+
+.qz-longo-salvo {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: #4a5a4b;
+  font-size: .88rem;
+}
+
+.qz-longo-grupo {
+  margin: 40px 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(25, 64, 31, .16);
+  color: #19401f;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.3;
+}
+
+.qz-longo-pergunta {
+  min-inline-size: 0;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.qz-longo-legenda {
+  padding: 0;
+  margin-bottom: 6px;
+  color: #19401f;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.qz-longo-tema {
+  display: block;
+  margin-bottom: 2px;
+  color: #416f27;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.qz-longo-dica {
+  margin: 0 0 12px;
+  color: #4a5a4b;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.qz-longo-dica:empty {
+  display: none;
+}
+
+.qz-longo-respostas {
+  display: grid;
+  gap: 8px;
+}
+
+.qz-longo-op {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d5ddc8;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e3322;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.qz-longo-op:hover,
+.qz-longo-op:has(input:checked) {
+  border-color: #699e2f;
+  background: #eef3e4;
+}
+
+.qz-longo-op:focus-within {
+  outline: 3px solid rgba(105, 158, 47, .35);
+  outline-offset: 2px;
+}
+
+.qz-longo-op input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: #416f27;
+}
+
+.qz-longo-num {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qz-longo-num input {
+  width: min(100%, 380px);
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #c9d3bf;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e3322;
+  font: inherit;
+}
+
+.qz-longo-num input:focus-visible {
+  outline: 3px solid rgba(105, 158, 47, .35);
+  outline-offset: 2px;
+}
+
+.qz-longo-num .unit {
+  color: #4a5a4b;
+}
+
+.qz-longo-aguarda {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed #c9d3bf;
+  border-radius: 12px;
+  color: #4a5a4b;
+  font-size: .92rem;
+}
+
+.qz-longo-respostas.st-zona-erro .qz-longo-op {
+  border-color: var(--st-erro-borda);
+}
+
+.qz-longo-fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.qz-longo-nota {
+  flex: 1 1 260px;
+  margin: 0;
+  color: #4a5a4b;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.qz-longo-obrig {
+  color: #9b2226;
+  font-weight: 700;
+}
+
+.qz-longo-so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.st-conta-principal > .qz { width: 100%; margin: 0; padding: 0; }
+.st-conta--diagnostico { padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(32px, 6vw, 72px); }
+@media (max-width: 800px) {
+    .st-conta-principal > .qz { margin-top: 18px; }
+}
+.qz-topo--fora { max-width: calc(100% - 244px); margin: 0 0 28px 244px; }
+@media (max-width: 800px) {
+    .qz-topo--fora { max-width: none; margin: 0 0 18px; }
+    .st-conta-principal > .qz { margin-top: 18px; }
+}
+@media print {
+    .st-conta-menu { display: none !important; }
+}
