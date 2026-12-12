@@ -1,0 +1,23 @@
+.vitrine-faixa {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    z-index: 900;
+    transform: translateX(-50%);
+    max-width: calc(100% - 32px);
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(25, 64, 31, .92);
+    color: #ebebd7;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+.vitrine-faixa a { color: #ebebd7; font-weight: 600; text-decoration: underline; }
+@media (max-width: 600px) {
+    .vitrine-faixa { bottom: 10px; border-radius: 16px; font-size: 12px; }
+}
+@media print {
+    .vitrine-faixa { display: none; }
+}
