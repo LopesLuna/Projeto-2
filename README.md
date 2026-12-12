@@ -1,5 +1,9 @@
 # Stitch
 
+## 👉 [Clique aqui para acessar a vitrine do site](https://lopesluna.github.io/Projeto-2/)
+
+Ou acesse o [site completo](https://projeto-2-tarefas.onrender.com), com conta, diagnóstico e relatórios (pode levar até um minuto para abrir na primeira visita).
+
 Plataforma de diagnóstico e conscientização ESG (*Environmental, Social, and Governance*) para pequenas e médias empresas (PMEs) do setor têxtil.
 
 ---
